@@ -11,6 +11,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { ACTIVE_DAYS, deliveryMetrics, HISTORY_MAX, LIVE_GUARDS, featuredRow, northStarFrom, scanRepo, dailyCounts, findGelRun, gelFromRecord, isGelRun, median, percentile, repoEntry, sdlcFlags, summarizeRuns, totals, workflowStats } from "../site/scan.mjs";
 
@@ -230,7 +231,7 @@ const readJson = (file, fallback) => {
 	}
 };
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 	const { values } = parseArgs({ options: { out: { type: "string" }, scores: { type: "string" }, "scores-repo": { type: "string" }, "scores-url": { type: "string" }, history: { type: "string" }, featured: { type: "string" }, "featured-out": { type: "string" }, ranked: { type: "string" }, "ranked-prev": { type: "string" } } });
 	const data = await collect(Date.now());
 	if (values.scores) {
