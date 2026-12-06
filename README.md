@@ -63,6 +63,8 @@ Delivery, over the last 30 days, for the whole account and per repo (`delivery` 
 
 These come from the same last 100 runs and the last 100 closed pull requests of each repo, so a very busy repo shows only its most recent days. A number with nothing behind it is shown as a dash, never as zero.
 
+If GitHub denies access to one repository’s workflow runs or pull requests, the collector logs and skips that repository. A GitHub rate limit on these requests stops collection before it writes a replacement snapshot.
+
 ## GEL
 
 [GEL](https://github.com/flisk-sh/gel) (guards, evals, loops) runs as a workflow named `GEL` (or a file called `gel.yml`) in each repo and uploads a `gel-record` artifact. Cilytics finds the newest completed GEL run per repo, reads `gel-record.jsonl` from its artifact, and shows which repos run GEL, the guard findings and what is blocked. Repos without GEL are marked as not installed; a record Cilytics cannot read still counts as installed, never as an error. The collector never edits a repo and GEL never reads Cilytics.
